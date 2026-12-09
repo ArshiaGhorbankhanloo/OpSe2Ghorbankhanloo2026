@@ -1,4 +1,4 @@
-package gui;
+package gui.guiTeppichhandel;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -56,7 +56,7 @@ public class TeppichhandelView {
         this.initListener();
     }
 
-    private void initKomponenten() {
+    public void initKomponenten() {
         // Labels
         lblEingabe.setLayoutX(20);
         lblEingabe.setLayoutY(40);
@@ -121,7 +121,7 @@ public class TeppichhandelView {
         pane.getChildren().add(mnbrMenuLeiste);
     }
 
-    private void initListener() {
+    public void initListener() {
         btnEingabe.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {

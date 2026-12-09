@@ -1,53 +1,80 @@
 package business;
 
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
+import java.util.ArrayList;
+import fileCreatorsGhorbankhanloo.*; 
+import ownUtil.ObservableVonArshia;
+import ownUtil.ObserverVonArshia;
 
-import fileCreatorsGhorbankhanloo.ConcreteCreator;
-import fileCreatorsGhorbankhanloo.ConcreteTXTcreator;
-import fileCreatorsGhorbankhanloo.ReaderCreatorGhorbankhanloo;
-import fileCreatorsGhorbankhanloo.ReaderProductGhorbankhanloo;
+public class TeppichhandelModel implements ObservableVonArshia {
 
-public class TeppichhandelModel {
+	// 1. Singleton-Instanz
+	private static TeppichhandelModel instance;
 
-    private Teppich teppich;
+	private Teppich teppich;
+	private ArrayList<ObserverVonArshia> observers = new ArrayList<ObserverVonArshia>();
 
-    public Teppich getTeppich() {
-        return this.teppich;
-    }
+	// 2. Privater Konstruktor (Singleton)
+	private TeppichhandelModel() {
+	}
 
-    public void setTeppich(Teppich teppich) {
-        this.teppich = teppich;
-    }
-  
+	// 3. Globaler Zugriff (Singleton)
+	public static TeppichhandelModel getInstance() {
+		if (instance == null) {
+			instance = new TeppichhandelModel();
+		}
+		return instance;
+	}
 
-    public void leseAusCsvDatei(String typ) throws IOException {
-    	ReaderCreatorGhorbankhanloo creator ;
-    
-    	if("csv".equals(typ)) {
-    		creator=new ConcreteCreator();
-    	}else {
-    		creator=new ConcreteTXTcreator();
-    	}
-    	ReaderProductGhorbankhanloo reader=creator.factoryMethod();
-    	String zeile []=reader.leseAusDatei();
-    	
-        this.teppich = new Teppich(
-            zeile[0],
-            zeile[1],
-            Integer.parseInt(zeile[2]),
-            Integer.parseInt(zeile[3]),
-            zeile[4].split("_")
-        );
-       reader.schliesseDatei();
-    }
+	public Teppich getTeppich() {
+		return teppich;
+	}
 
-    public void schreibeTeppicheInCsvDatei() throws IOException {
-        BufferedWriter aus = new BufferedWriter(new FileWriter("TeppicheAusgabe.csv", true));
-        aus.write(this.teppich.gibTeppichZurueck(';'));
-        aus.close();
-    }
+	public void setTeppich(Teppich teppich) {
+		this.teppich = teppich;
+		notifyObservers();
+	}
+
+	// --- Observer-Methoden ---
+	@Override
+	public void addObserver(ObserverVonArshia obs) {
+		this.observers.add(obs);
+	}
+
+	@Override
+	public void removeObserver(ObserverVonArshia obs) {
+		this.observers.remove(obs);
+	}
+
+	@Override
+	public void notifyObservers() {
+		for (ObserverVonArshia obs : this.observers) {
+			obs.update();
+		}
+	}
+
+	// --- Deine bestehenden Datei-Methoden (hier notifyObservers() am Ende von leseAusDatei ergänzen!) ---
+	public void leseAusDatei(String typ) throws IOException {
+		ReaderCreatorGhorbankhanloo creator = new ConcreteCreator();
+		if ("txt".equals(typ)) {
+			creator = new ConcreteTXTcreator();
+		}
+		ReaderProductGhorbankhanloo reader = creator.factoryMethod();
+		String[] zeile = reader.leseAusDatei();
+		this.teppich = new Teppich(
+				zeile[0],
+				zeile[1],
+				Integer.parseInt(zeile[2]),
+				Integer.parseInt(zeile[3]),
+				zeile[4].split("_")
+			);
+		reader.schliesseDatei();
+		notifyObservers();
+	}
+
+	public void schreibeTeppicheInCsvDatei() throws IOException {
+		BufferedWriter aus = new BufferedWriter(new FileWriter("TeppicheAusgabe.csv", true));
+		aus.write(teppich.gibTeppichZurueck(';'));
+		aus.close();
+	}
 }
