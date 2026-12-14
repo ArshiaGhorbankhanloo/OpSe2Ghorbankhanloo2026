@@ -20,7 +20,7 @@ public class TeppichhandelControl implements ObserverVonArshia {
 
 	public void nehmeTeppichAuf() {
 		try {
-			this.teppichhandelModel.setTeppich(new Teppich(
+			this.teppichhandelModel.addTeppich(new Teppich(
 				teppichhandelView.getTxtArtikelnummer(),
 				teppichhandelView.getTxtKategorie(),
 				Integer.parseInt(teppichhandelView.getTxtBreite()),
@@ -33,10 +33,12 @@ public class TeppichhandelControl implements ObserverVonArshia {
 	}
 
 	public void zeigeTeppicheAn() {
-		if (this.teppichhandelModel.getTeppich() != null) {
-			this.teppichhandelView.setTxtAnzeige(
-				this.teppichhandelModel.getTeppich().gibTeppichZurueck(' ')
-			);
+		if (this.teppichhandelModel.getTeppich().size()>0) {
+			StringBuffer text=new StringBuffer();
+			for(Teppich t:teppichhandelModel.getTeppich()) {
+				text.append(t.gibTeppichZurueck(' ')+"\n");
+			}
+			teppichhandelView.setTxtAnzeige(text.toString());
 		} else {
 			this.teppichhandelView.zeigeInformationsfensterAn(
 				"Bisher wurde kein Teppich aufgenommen!"

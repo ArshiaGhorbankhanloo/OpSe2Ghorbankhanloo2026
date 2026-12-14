@@ -11,7 +11,7 @@ public class TeppichhandelModel implements ObservableVonArshia {
 	// 1. Singleton-Instanz
 	private static TeppichhandelModel instance;
 
-	private Teppich teppich;
+	private ArrayList<Teppich> teppich=new ArrayList<>();
 	private ArrayList<ObserverVonArshia> observers = new ArrayList<ObserverVonArshia>();
 
 	// 2. Privater Konstruktor (Singleton)
@@ -26,12 +26,14 @@ public class TeppichhandelModel implements ObservableVonArshia {
 		return instance;
 	}
 
-	public Teppich getTeppich() {
+	
+
+	public ArrayList<Teppich> getTeppich() {
 		return teppich;
 	}
 
-	public void setTeppich(Teppich teppich) {
-		this.teppich = teppich;
+	public void addTeppich(Teppich teppich) {
+		this.teppich.add(teppich);
 		notifyObservers();
 	}
 
@@ -61,20 +63,23 @@ public class TeppichhandelModel implements ObservableVonArshia {
 		}
 		ReaderProductGhorbankhanloo reader = creator.factoryMethod();
 		String[] zeile = reader.leseAusDatei();
-		this.teppich = new Teppich(
+		addTeppich(new Teppich(
 				zeile[0],
 				zeile[1],
 				Integer.parseInt(zeile[2]),
 				Integer.parseInt(zeile[3]),
 				zeile[4].split("_")
-			);
+			));
 		reader.schliesseDatei();
 		notifyObservers();
 	}
 
 	public void schreibeTeppicheInCsvDatei() throws IOException {
 		BufferedWriter aus = new BufferedWriter(new FileWriter("TeppicheAusgabe.csv", true));
-		aus.write(teppich.gibTeppichZurueck(';'));
+		for(Teppich t:teppich) {
+			aus.write(t.gibTeppichZurueck(';'));
+		}
+		
 		aus.close();
 	}
 }

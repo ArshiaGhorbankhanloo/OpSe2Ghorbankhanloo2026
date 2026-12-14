@@ -146,12 +146,9 @@ public class TeppichhandelView {
                 control.leseAusDatei("txt");
             }
         });
-        mnItmCsvExpkategorie.setOnAction(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent e) {
-                control.schreibeTeppicheInDatei("csv");
-            }
-        });
+        mnItmCsvExpkategorie.setOnAction(e->control.schreibeTeppicheInDatei("csv")) ;
+           
+       
     }
 
     // Getter für Textfelder (nur String-Inhalt herausgeben)

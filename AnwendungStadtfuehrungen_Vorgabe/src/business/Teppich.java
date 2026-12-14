@@ -10,6 +10,9 @@ public class Teppich {
     
     public Teppich(String artikelnummer, String kategorie, int breite,
        	int laenge, String[] farben){
+    	if(farben==null) {
+    		throw new IllegalArgumentException("Farben ist null");
+    	}
     	this.artikelnummer = artikelnummer;
       	this.kategorie = kategorie;
        	this.breite = breite;

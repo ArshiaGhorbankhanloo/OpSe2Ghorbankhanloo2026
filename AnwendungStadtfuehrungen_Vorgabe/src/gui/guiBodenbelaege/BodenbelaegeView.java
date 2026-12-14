@@ -1,5 +1,6 @@
 package gui.guiBodenbelaege;
 
+import business.Teppich;
 import business.TeppichhandelModel;
 import javafx.event.*;
 import javafx.scene.Scene;
@@ -62,8 +63,12 @@ public class BodenbelaegeView {
 	}
 
 	public void zeigeTeppicheAn() {
-		if (teppichhandelModel.getTeppich() != null) {
-			txtAnzeigeTeppiche.setText(teppichhandelModel.getTeppich().gibTeppichZurueck(' '));
+		if (teppichhandelModel.getTeppich() .size()>0) {
+			StringBuffer text=new StringBuffer();
+			for(Teppich t:teppichhandelModel.getTeppich()) {
+				text.append(t.gibTeppichZurueck(' ')+"\n");
+			}
+			txtAnzeigeTeppiche.setText(text.toString());
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde kein Teppich aufgenommen!");
 		}
